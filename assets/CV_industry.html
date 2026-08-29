@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html>
+
+<!-- HEAD:{{{-->
+ <!-- Source: https://github.com/lob/examples/blob/master/letters/8.5x11-letter.html-->
+<head>
+<meta charset="UTF-8">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KGLYHQT64S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KGLYHQT64S');
+</script>
+
+
+
+<!-- General and theme style sheets -->
+<link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" type="text/css">
+
+<title>CV</title>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.5.0/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+}
+
+</script>
+
+
+<!-- MathJax configuration -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS_HTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+    TeX: {
+        extensions: ["AMSmath.js", "color.js"],
+        equationNumbers: { autoNumber: "AMS" },
+        Macros: {
+            sigmaSEM: "\\sigma^{\\tiny\\text{SEM}}",
+            sigmaB: "\\sigma^{\\tiny\\text{B}}",
+            sigmaEff: "\\sigma_{\\tiny\\text{0}}",
+            Znot: "Z_{\\tiny\\text{0}}",
+        }
+    },
+    tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true,
+        processEnvironments: true,
+    },
+    displayAlign: 'center',
+    "HTML-CSS": {
+        styles: {
+        '.MathJax_Display': {
+            "margin": 0,
+            "font-size": "100%" // Change this value to adjust the font size.
+            }
+        },
+        linebreaks: { automatic: true },
+    },
+});
+
+MathJax.Hub.Register.StartupHook("TeX Jax Ready", function () {
+    var TEX = MathJax.InputJax.TeX;
+    var PREFILTER = TEX.prefilterMath;
+    TEX.Augment({
+        prefilterMath: function (math, displaymode, script) {
+            // Adjust main equation size here if required
+            math = "\\scriptsize{" + math + "}";
+            return PREFILTER.call(TEX, math, displaymode, script);
+        }
+    });
+});
+</script>
+
+<!-- End of mathjax configuration -->
+
+
+<style>
+  *, *:before, *:after {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+
+  body {
+    width: 8.5in;
+    height: 11in;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page {
+    page-break-after: always;
+    position: relative;
+    width: 8.5in;
+    height: 11in;
+  }
+
+  .page-content {
+    position: absolute;
+    /*width: 8.125in;*/
+    width: 8.125in;
+    height: 10.625in;
+    left: 0.1875in;
+    top: 0.1875in;
+    /*background-color: rgba(0,0,0,0.2);
+    border: 5px solid #730225;
+    border-bottom: 5px solid #730225;
+    */
+
+  }
+
+  .text {
+    position: relative;
+    left: 20px;
+    top: 20px;
+    width: 8.5in;
+    font-family: 'Open Sans';
+  }
+
+  #return-address-window {
+    position: absolute;
+    left: .625in;
+    top: .5in;
+    width: 3.25in;
+    height: .875in;
+    background-color: rgba(255,0,0,0.5);
+  }
+
+  #return-address-text {
+    position: absolute;
+    left: .07in;
+    top: .34in;
+    width: 2.05in;
+    height: .44in;
+    font-size: .11in;
+  }
+
+  #return-logo {
+    position: absolute;
+    left: .07in;
+    top: .02in;
+    width: 2.05in;
+    height: .3in;
+  }
+
+  #recipient-address-window {
+    position: absolute;
+    left: .625in;
+    top: 1.7in;
+    width: 4in;
+    height: 1in;
+    background-color: rgba(255,0,0,0.5);
+  }
+
+  #recipient-address-text {
+    position: absolute;
+    left: .07in;
+    top: .05in;
+    width: 2.92in;
+    height: .9in;
+  }
+
+  #white-box {
+    background-color: white;
+    width: 3.15in;
+    height: 2in;
+    position: absolute;
+    left: .6in;
+    top: .84in;
+  }
+
+.row {
+  margin-left: 0px;
+  margin-right: 0px;
+}
+.col-md-3, .col-lg-3, .col-xs-4, .col-sm-4, .col-md-4, .col-lg-4, .col-xs-5, .col-sm-5, .col-md-5, .col-lg-5, .col-xs-6, .col-sm-6, .col-md-6, .col-lg-6, .col-xs-7, .col-sm-7, .col-md-7, .col-lg-7, .col-xs-8, .col-sm-8, .col-md-8, .col-lg-8, .col-xs-9, .col-sm-9, .col-md-9, .col-lg-9, .col-xs-10, .col-sm-10, .col-md-10, .col-lg-10, .col-xs-11, .col-sm-11, .col-md-11, .col-lg-11, .col-xs-12, .col-sm-12, .col-md-12, .col-lg-12 {
+  position: relative;
+  min-height: 1px;
+  padding-left: 0px;
+  padding-right: 0px;
+}
+a {
+    text-decoration: none;
+}
+hr {
+    border: 0;               /* Removes the default styling */
+    border-top: 2px solid #333; /* Changes thickness and color */
+    margin: 20px 0;          /* Adds some vertical spacing */
+}
+ul li {
+    text-align: justify;
+}
+ol li {
+    text-align: justify;
+    margin-bottom: 5px;
+}
+.new-page { page-break-before: always; }
+
+</style>
+</head>
+<!--}}}-->
+
+<!-- NOTE: Use this command in terminal to get high-quality pdf
+wkhtmltopdf --javascript-delay 10000 --outline --footer-center "[page]" --footer-font-size 11 --footer-spacing 10 --margin-bottom 20 CurriculumVitae.html CV_RR.pdf
+-->
+
+<!-- BODY:{{{-->
+<body>
+  <div class="page">
+    <div class="page-content">
+      <div class="text" style="top: 0.0in;bottom: 0.0in;font-family: Times New Roman; font-size:14pt">
+
+<!-- Heading -->
+<a href="https://robraddi.github.io" style="text-decoration: none"><h1 style="margin-bottom:0px;margin-top:0px;text-align: center;font-family: work-sans; font-size: 22pt;color: black"> Robert M. Raddi</h1></a>
+
+
+<div class="row" >
+
+  <div class="col-md-6" style="width:100%;padding-right: 0px;margin-left:0px;">
+    <p style="text-align: justify;">
+    Philadelphia, PA ; (267) 312-0604 ; <a href="mailto:robertraddi@gmail.com">robertraddi@gmail.com</a> ; <a href="https://robraddi.github.io">robraddi.github.io</a>
+
+    <!-- GitHub -->
+    <span style="padding:1px;">
+      <a href="https://github.com/robraddi">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" width="25px" style="vertical-align:middle">
+      </a>
+    </span>
+    <!-- LinkedIn -->
+    <span style="padding:1px;">
+      <a href="https://www.linkedin.com/in/rraddi">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/LinkedIn_icon.svg/120px-LinkedIn_icon.svg.png" width="25px" style="vertical-align:middle">
+      </a>
+    </span>
+    <!-- Researchgate -->
+    <span style="padding:1px;">
+      <a href="https://www.researchgate.net/profile/Robert-Raddi">
+        <img src="https://img.icons8.com/?size=80&id=EaenHqZcKBuh&format=png" width="25px" style="vertical-align:middle">
+      </a>
+    </span>
+    <!-- Google Scholar -->
+    <span style="padding:1px;">
+      <a href="https://scholar.google.com/citations?user=F-HKsUcAAAAJ&hl=en&oi=ao">
+        <img src="https://img.icons8.com/color/1200/google-scholar--v3.jpg" width="25px" style="vertical-align:middle">
+      </a>
+    </span>
+    <!-- ORCID -->
+    <span style="padding:1px;">
+      <a href="https://orcid.org/0000-0001-7139-5028">
+        <img src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" width="25px" style="vertical-align:middle">
+      </a>
+    </span>
+
+
+    </p>
+  </div>
+</div>
+
+
+
+<h5 style="margin-bottom:0px;align: left;font-size: 18pt;font-weight: bold;font-style:normal">Professional Summary</h5>
+<hr style="height:1px;margin-top: 0px; margin-bottom:0px;">
+<div class="row" >
+
+  <div class="col-md-6" style="width:100%;padding-right: 0px;margin-left:0px;">
+    <p style="text-align: justify;">
+    Machine Learning & Computational Scientist  with 6+ years experience applying Bayesian inference, deep learning, molecular dyanamics, and cheminformatics to improve predictive models of biological/small molecules; published 12+ papers, 4+ software packages adopted in academia and enabled collaborations.
+
+    </p>
+  </div>
+
+
+    <!-- Skills -->
+    <h5 style="margin-bottom:0px;align: left;font-size: 18pt;font-weight: bold;font-style:normal">Skills</h5>
+    <hr style="height:1px;margin-top: 0px; margin-bottom:0px;">
+
+    <ul style="margin-left:-10px;">
+      <li style="align: left;"><b>Programming:</b> Python, C/C++, Cython, Bash (~10 yrs of experience for each)</li>
+      <li style="align: left;"><b>Machine Learning & Deep Learning:</b> PyTorch, generative modeling, scikit-learn, QSAR, trained models on high-dimensional biological and chemical datasets (e.g., large MD trajectories, NMR data) </li>
+      <li style="align: left;"><b>Bayesian Inference & Statistical Inference:</b> Bayesian model selection, maximum entropy, uncertainty quantification</li>
+      <li style="align: left;"><b>Cheminformatics & Computational Chemistry:</b> RDKit, OpenEye, MD/MCMC, free energy calculations, force field optimization, forward model optimization, kinetic network models</li>
+      <li style="align: left;"><b>Tools & Platforms:</b> Git, HPC clusters, Linux, Unix</li>
+    </ul>
+
+    <!-- Education -->
+    <h5 style="margin-bottom:0px;align: left;font-size: 18pt;font-weight: bold;font-style:normal">Education</h5>
+    <hr style="height:1px;margin-top: 0px; margin-bottom:0px;">
+
+    <p style="text-align: justify;">
+     <div class="row" style="width:100%">
+         <div class="col-md-6" style="width:12%;padding-right: 0px;margin-left:0px;margin-right:0px;text-align:right;float:right;">
+         2018 - 2024
+         </div>
+         <div class="col-md-6" style="width:88%;padding-right: 10px;margin-left:0px;">
+           <b>Ph.D. in Theoretical Chemistry, Temple University, Philadelphia, Pennsylvania, USA</b><br>
+           <p style="text-align:center !important; padding:0px;margin:0px;">
+           <a href="http://dx.doi.org/10.34944/dspace/10681" target="_blank">
+               "A Bayesian Inference/Maximum Entropy Approach for Optimization and Validation of <br>Empirical Molecular Models"
+           </a></p>
+           Advisor: Dr. Vincent Voelz
+         </div>
+     </div>
+     <br>
+     <div class="row" >
+         <div class="col-md-6" style="width:12%;padding-right: 0px;margin-left:0px;text-align:right;float:right;">
+         2013 - 2017
+         </div>
+
+         <div class="col-md-6" style="width:88%;padding-right: 10px;margin-left:0px;">
+           <b>B.S in Chemistry, Temple University, Philadelphia, Pennsylvania, USA</b><br>
+           <b>Minor in Mathematics</b>
+         </div>
+     </div>
+    </p>
+
+    <!-- History/Experience -->
+    <h5 style="margin-bottom:0px;align: left;font-size: 18pt;font-weight: bold;font-style:normal">Experience</h5>
+    <hr style="height:1px;margin-top: 0px; margin-bottom:0px;">
+
+
+    <p style="text-align: justify;">
+     <div class="row" style="width:100%">
+         <div class="col-md-6" style="width:14%;padding-right: 0px;margin-left:0px;margin-right:0px;text-align:right;float:right;">
+           2025-Present
+         </div>
+         <div class="col-md-6" style="width:86%;padding-right: 10px;margin-left:0px;">
+           <span style="margin-bottom:0px;align: left;font-weight: bold;font-style:normal">Postdoctoral Scholar</span> [Mentors: Andrej Šali & Rada Savic]<br>
+           University of California, San Francisco, CA
+           <ul>
+             <li>Developing scalable Bayesian metamodeling framework to integrate multiscale models (molecular, kinetic, network) for biological systems, supporting predictive drug discovery.</li>
+           </ul>
+         </div>
+     </div>
+     <br>
+
+     <div class="row" style="width:100%">
+         <div class="col-md-6" style="width:14%;padding-right: 0px;margin-left:0px;margin-right:0px;text-align:right;float:right;">
+           2024-2025
+         </div>
+         <div class="col-md-6" style="width:86%;padding-right: 10px;margin-left:0px;">
+           <span style="margin-bottom:0px;align: left;font-weight: bold;font-style:normal">Adjunct Research Assistant Professor</span> [Mentor: Vincent Voelz]<br>
+           Temple University, Philadelphia, PA
+           <ul>
+             <li>Publish, write, and conduct experiments for numerous projects involving: deep learning and generative modeling for all-purpose molecular simulations, an optimization tool for free energy calculations, and high-resolution tuning of non-natural and cyclic peptide folding landscapes against NMR measurements.</li>
+           </ul>
+         </div>
+     </div>
+     <br>
+     <div class="row" style="width:100%">
+         <div class="col-md-6" style="width:14%;padding-right: 0px;margin-left:0px;margin-right:0px;text-align:right;float:right;">
+           2018-2024
+         </div>
+         <div class="col-md-6" style="width:86%;padding-right: 10px;margin-left:0px;">
+           <span style="margin-bottom:0px;align: left;font-weight: bold;font-style:normal">Graduate Researcher/Fellow</span> [Mentor: Vincent Voelz]<br>
+           Temple University, Philadelphia, PA
+           <ul>
+             <li>Developed Bayesian inference and maximum entropy methods that refines force field parameters, forward model parameters, and predicts peptide/protein folding stabilities with error $\lt$ 0.5 kcal/mol, advancing the accuracy of molecular simulations.</li>
+             <li>Above-average ranking for three <a href="https://samplchallenges.org">SAMPL blind challenges</a> (logP, pKa, binding free energies).</li>
+             <!--
+             <li>Created software and methodologies adopted into curricula (<a href="https://sites.temple.edu/data/" target="_blank">Elements of Data Science</a>) and collaborative projects, earning multiple awards for impactful research in computational biophysics and structural biology.</li>
+             -->
+           </ul>
+         </div>
+     </div>
+     <br>
+     <div class="row" style="width:100%">
+         <div class="col-md-6" style="width:14%;padding-right: 0px;margin-left:0px;margin-right:0px;text-align:right;float:right;">
+           2018-2023
+         </div>
+         <div class="col-md-6" style="width:86%;padding-right: 10px;margin-left:0px;">
+           <span style="margin-bottom:0px;align: left;font-weight: bold;font-style:normal">Teaching Assistant</span> [Mentors: John Michel & Vincent Voelz]<br>
+           Temple University, Philadelphia, PA
+           <ul>
+             <li>Received awards from both the university and department for exceptional teaching in Quantum Mechanics, Thermodynamics, Physical Chemistry of Biomolecules, Analytical Chemistry, and General Chemistry across various levels.</li>
+           </ul>
+         </div>
+     </div>
+     <br>
+     <div class="row" style="width:100%">
+         <div class="col-md-6" style="width:14%;padding-right: 0px;margin-left:0px;margin-right:0px;text-align:right;float:right;">
+           2019
+         </div>
+         <div class="col-md-6" style="width:86%;padding-right: 10px;margin-left:0px;">
+           <span style="margin-bottom:0px;align: left;font-weight: bold;font-style:normal">Academic Intern for Computing & Statistics Summer Workshop</span><br>
+           Temple University, Philadelphia, PA
+         </div>
+     </div>
+    </p>
+
+
+    <!-- Publications -->
+    <h5 style="margin-bottom:0px;align: left;font-size: 18pt;font-weight: bold;font-style:normal"> Selected Publications (<span style="align: left;font-size: 16pt;margin-left:5px;">$^{\large\boldsymbol{\dagger}}$</span><span style="align: left;font-size: 12pt;margin-left:5px;">these authors contributed equally</span>)</h5>
+
+
+    <hr style="height:1px;margin-top: 0px; margin-bottom:0px;">
+    <ol style="">
+
+      <li style="margin-left:0px; align: left;"><u><b>Robert M. Raddi</b></u>, Tim Marshall and Vincent A. Voelz. "Automatic Forward Model Parameterization with Bayesian Inference of Conformational Populations." APL Mach. Learn. 4, 016102 (2026), <a href="https://arxiv.org/abs/2405.18532" target="_blank">preprint</a>; <a href="https://doi.org/10.1063/5.0287423" target="_blank">article</a>
+      </li>
+
+      <li style="margin-left:0px; align: left;">Thi Dung Nguyen$^{\large\boldsymbol{\dagger}}$, <u><b>Robert M. Raddi</b></u>$^{\large\boldsymbol{\dagger}}$, and Vincent A. Voelz. "High-resolution tuning of non-natural and cyclic peptide folding landscapes against NMR measurements using Markov models and Bayesian Inference of Conformational Populations." J. Chem. Theory Comput. (2025), <a href="https://doi.org/10.26434/chemrxiv-2024-sz1xx" target="_blank">preprint</a>; <a href="https://doi.org/10.1021/acs.jctc.5c00489" target="_blank">article</a></li>
+
+      <li style="margin-left:0px; align: left;">Matthew F.D. Hurley$^{\large\boldsymbol{\dagger}}$, <u><b>Robert M. Raddi</b></u>$^{\large\boldsymbol{\dagger}}$, Jason Pattis and Vincent A. Voelz. "Expanded Ensemble Predictions of Absolute Binding Free Energies in the SAMPL9 Host-Guest Challenge." Phys. Chem. Chem. Phys., 2023,25, 32393-32406. <a href="https://chemrxiv.org/engage/chemrxiv/article-details/648a6129be16ad5c57f0cee0" target="_blank">preprint</a>; <a href="https://doi.org/10.1039/D3CP02197A" target="_blank">article</a></li>
+
+      <li style="margin-left:0px; align: left;margin-bottom:0px;"><u><b>Robert M. Raddi</b></u>, and Vincent A. Voelz. "Stacking Gaussian Processes to Improve pKa Predictions in the SAMPL7 Challenge." Journal of Computer-Aided Molecular Design 35 (2021): 953-961. <a href="https://doi.org/10.26434/chemrxiv.14650302.v1" target="_blank">preprint</a>; <a href="https://link.springer.com/article/10.1007/s10822-021-00411-8" target="_blank">article</a></li>
+
+    </ol>
+
+
+    <!-- Awards -->
+    <h5 style="margin-bottom:0px;align: left;font-size: 18pt;font-weight: bold;font-style:normal">Selected Fellowships & Awards</h5>
+    <hr style="height:1px;margin-top: 0px; margin-bottom:0px;">
+    <p></p>
+    <ul style="margin-left:-10px;margin-top:0px;margin-bottom:2px">
+      <li style="align: left;">2024 Temple University College of Science and Technology Dissertation Grant (one winner from Chem. dept.)</li>
+      <li style="align: left;">2023 Temple University College of Science and Technology Outstanding Research Award (one winner per dept.)</li>
+      <li style="align: left;">2023 Francis H. Case Research Award (one winner)                </li>
+      <li style="align: left;">2022 Daniel Swern Research Award (two winners)                  </li>
+      <li style="align: left;">2022 Temple University College of Science and Technology Outstanding Teaching Assistant Award (one winner per dept.)</li>
+      <li style="align: left;">2019 The Guy Allen Award for Outstanding Teaching (one winner)</li>
+    </ul>
+
+
+  </div>
+</div>
+
+
+
+    </div>
+  </div>
+  </div>
+</body>
+<!--}}}-->
+
+
+
+
+</html>
+
+
+
+
